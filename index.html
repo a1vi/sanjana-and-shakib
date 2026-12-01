@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wedding Invitation — Kazi Sanjana Adnen Mim &amp; Shahidul Islam Shakib</title>
+  <meta name="description" content="Wedding Celebration of Kazi Sanjana Adnen Mim &amp; Shahidul Islam Shakib — Friday, December 18, 2026 at 2:00 PM, BOF Golf Club." />
+  <meta name="theme-color" content="#060f1e" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #050c1a;
+      --navy-900: #09172e;
+      --navy-800: #112446;
+      --navy-700: #1c3766;
+      --navy-ink: #0f2142;
+      --navy-muted: #3d4f6e;
+
+      --ivory-50: #fdfbf6;
+      --ivory-100: #faf6eb;
+      --ivory-200: #f2ead8;
+
+      --gold-100: #fbf0cf;
+      --gold-300: #e5c478;
+      --gold-400: #cfa54e;
+      --gold-500: #b68a32;
+      --gold-600: #8e671c;
+
+      --rx: 0deg;
+      --ry: 0deg;
+      --px: 50%;
+      --py: 50%;
+      --foil-angle: 125deg;
+      --glare-opacity: 0;
+      --shadow-x: 0px;
+      --shadow-y: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 8%, rgba(229, 196, 120, 0.2), transparent 65%),
+        radial-gradient(circle at 12% 76%, rgba(28, 55, 102, 0.55), transparent 55%),
+        radial-gradient(circle at 88% 82%, rgba(207, 165, 78, 0.14), transparent 50%),
+        linear-gradient(175deg, var(--navy-950) 0%, var(--navy-900) 52%, #061022 100%);
+      color: var(--ivory-100);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(44px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen Celebration Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ============================================================
+       AUTOMATIC OPENING CURTAIN & GOLDEN SEAL ANIMATION
+       ============================================================ */
+    .opening-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      perspective: 1400px;
+      transition: visibility 0.9s ease;
+    }
+
+    .opening-curtain.is-done {
+      visibility: hidden;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(229, 196, 120, 0.16), transparent 60%),
+        linear-gradient(170deg, #0c1f3f 0%, #050c1a 100%);
+      border-top: 2px solid rgba(229, 196, 120, 0.35);
+      border-bottom: 2px solid rgba(229, 196, 120, 0.35);
+      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
+      will-change: transform;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1.5px solid rgba(229, 196, 120, 0.65);
+      box-shadow: inset -24px 0 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1.5px solid rgba(229, 196, 120, 0.65);
+      box-shadow: inset 24px 0 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .curtain-centerpiece {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .curtain-emblem {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 32% 28%, #fff6d4 0%, #e6c26b 30%, #b68324 72%, #775010 100%);
+      box-shadow:
+        0 0 0 6px rgba(251, 240, 207, 0.16),
+        0 0 55px rgba(229, 196, 120, 0.65);
+      color: #281803;
+      animation: emblemGlow 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes emblemGlow {
+      from { transform: scale(0.96); box-shadow: 0 0 0 4px rgba(251, 240, 207, 0.15), 0 0 32px rgba(229, 196, 120, 0.5); }
+      to { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(251, 240, 207, 0.08), 0 0 64px rgba(229, 196, 120, 0.85); }
+    }
+
+    .curtain-emblem span.mono {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .curtain-emblem span.date {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .curtain-names {
+      margin-top: 16px;
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: 2rem;
+      color: var(--gold-100);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .opening-curtain.is-opening .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    .opening-curtain.is-opening .curtain-right {
+      transform: translateX(102%);
+    }
+
+    .opening-curtain.is-opening .curtain-centerpiece {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+
+    /* ============================================================
+       MAIN WEBSITE SHELL & STAGGERED ENTRANCE
+       ============================================================ */
+    .website-shell {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.site-revealed .reveal-item {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.site-revealed .reveal-item.d1 { transition-delay: 0.06s; }
+    body.site-revealed .reveal-item.d2 { transition-delay: 0.16s; }
+    body.site-revealed .reveal-item.d3 { transition-delay: 0.26s; }
+    body.site-revealed .reveal-item.d4 { transition-delay: 0.36s; }
+    body.site-revealed .reveal-item.d5 { transition-delay: 0.46s; }
+
+    /* Website Hero Masthead */
+    .site-masthead {
+      width: 100%;
+      text-align: center;
+      padding: 4px 6px 0;
+    }
+
+    .masthead-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .masthead-kicker::before,
+    .masthead-kicker::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-400));
+    }
+
+    .masthead-kicker::after {
+      background: linear-gradient(90deg, var(--gold-400), transparent);
+    }
+
+    /* ============================================================
+       3D HOLOGRAPHIC HERO INVITATION CARD
+       ============================================================ */
+    .card-stage {
+      width: 100%;
+      perspective: 1500px;
+      -webkit-perspective: 1500px;
+      touch-action: pan-y;
+    }
+
+    .tilt-shell {
+      width: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .card-face-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      padding: 3px;
+      box-shadow:
+        var(--shadow-x) var(--shadow-y) 54px rgba(2, 6, 16, 0.78),
+        0 0 0 1px rgba(229, 196, 120, 0.34),
+        0 0 42px rgba(207, 165, 78, 0.18);
+      background: conic-gradient(
+        from 0deg,
+        #8f681d,
+        #f2dc9b,
+        #fff7d8,
+        #c59940,
+        #9bc2ff,
+        #f7e2a8,
+        #9e7728,
+        #8f681d
+      );
+      animation: holoBorderSpin 9s linear infinite;
+    }
+
+    @keyframes holoBorderSpin {
+      0%, 100% { filter: hue-rotate(0deg) saturate(1.05); }
+      50% { filter: hue-rotate(8deg) saturate(1.22); }
+    }
+
+    .card-face-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 29px;
+      pointer-events: none;
+      background: radial-gradient(
+        260px circle at var(--px) var(--py),
+        rgba(255, 252, 232, 0.96) 0%,
+        rgba(235, 196, 110, 0.72) 26%,
+        rgba(148, 196, 255, 0.36) 52%,
+        transparent 76%
+      );
+      opacity: calc(0.4 + var(--glare-opacity) * 0.6);
+      mix-blend-mode: screen;
+      z-index: 1;
+    }
+
+    .keepsake-card {
+      position: relative;
+      width: 100%;
+      border-radius: 25px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 55%),
+        radial-gradient(circle at 12% 14%, rgba(28, 55, 102, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 88%, rgba(28, 55, 102, 0.1), transparent 38%),
+        linear-gradient(165deg, var(--ivory-50) 0%, var(--ivory-100) 48%, var(--ivory-200) 100%);
+      color: var(--navy-ink);
+      padding: 26px 18px 24px;
+      z-index: 2;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    .foil-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        radial-gradient(
+          340px circle at var(--px) var(--py),
+          rgba(255, 252, 232, 0.62) 0%,
+          rgba(236, 200, 118, 0.28) 28%,
+          rgba(148, 186, 240, 0.16) 50%,
+          transparent 72%
+        ),
+        linear-gradient(
+          var(--foil-angle),
+          transparent 18%,
+          rgba(255, 243, 200, 0.26) 44%,
+          rgba(255, 255, 255, 0.42) 50%,
+          rgba(218, 178, 92, 0.2) 56%,
+          transparent 82%
+        );
+      opacity: calc(0.22 + var(--glare-opacity) * 0.76);
+      mix-blend-mode: soft-light;
+    }
+
+    .arch-frame {
+      position: absolute;
+      inset: 11px;
+      border: 1.5px solid rgba(182, 138, 50, 0.72);
+      border-radius: 200px 200px 18px 18px;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 0 1px rgba(255, 248, 224, 0.65);
+    }
+
+    .arch-frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(182, 138, 50, 0.38);
+      border-radius: 195px 195px 14px 14px;
+    }
+
+    .floral-tr {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 118px;
+      height: auto;
+      pointer-events: none;
+      z-index: 3;
+      animation: floatSway 6s ease-in-out infinite;
+    }
+
+    .floral-bl {
+      position: absolute;
+      bottom: -8px;
+      left: -8px;
+      width: 112px;
+      height: auto;
+      pointer-events: none;
+      z-index: 3;
+      animation: floatSway 7s ease-in-out reverse infinite;
+    }
+
+    @keyframes floatSway {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .crest {
+      width: 48px;
+      height: 32px;
+      color: var(--gold-500);
+      margin-bottom: 5px;
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy-ink);
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 58%;
+      margin: 7px 0 8px;
+    }
+
+    .ornament-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+    }
+
+    .ornament-divider span.diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      border: 1.5px solid var(--gold-500);
+      background: var(--gold-100);
+    }
+
+    .sub-intro {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--navy-muted);
+      margin-bottom: 6px;
+    }
+
+    .couple-names {
+      margin: 2px 0 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .couple-name {
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: clamp(1.95rem, 8.2vw, 2.48rem);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--navy-ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+      padding: 0 6px;
+    }
+
+    .amp-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 170px;
+      margin: 1px 0;
+    }
+
+    .amp-row span.rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-500));
+    }
+
+    .amp-row span.rule.right {
+      background: linear-gradient(90deg, var(--gold-500), transparent);
+    }
+
+    .amp-row span.amp {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--gold-600);
+    }
+
+    .invite-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.45;
+      text-transform: uppercase;
+      color: var(--navy-ink);
+      max-width: 290px;
+    }
+
+    .wedding-rings-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(207, 165, 78, 0.15);
+      border: 1px solid rgba(182, 138, 50, 0.4);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-600);
+    }
+
+    .event-panel {
+      width: 100%;
+      margin-top: 11px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: rgba(255, 253, 248, 0.82);
+      border: 1px solid rgba(182, 138, 50, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--navy-ink);
+    }
+
+    .event-icon {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      color: var(--gold-600);
+      flex-shrink: 0;
+    }
+
+    .countdown-strip {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      border: 1px solid rgba(229, 196, 120, 0.45);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 8px 18px rgba(9, 23, 46, 0.22);
+    }
+
+    .cd-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .cd-cell:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: rgba(229, 196, 120, 0.22);
+    }
+
+    .cd-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-100);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 235, 0.72);
+      margin-top: 2px;
+    }
+
+    .families-grid {
+      width: 100%;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .families-divider {
+      width: 1px;
+      height: 100%;
+      min-height: 86px;
+      background: linear-gradient(180deg, transparent, rgba(182, 138, 50, 0.58), transparent);
+    }
+
+    .family-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .role-pill {
+      display: inline-block;
+      padding: 2px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f6e7c1, #ebd59e);
+      border: 1px solid rgba(168, 130, 46, 0.65);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy-ink);
+      margin-bottom: 6px;
+    }
+
+    .person-full {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy-ink);
+      line-height: 1.22;
+      margin-bottom: 4px;
+    }
+
+    .parent-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-muted);
+      line-height: 1.32;
+    }
+
+    .blessing {
+      margin-top: 13px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--navy-ink);
+    }
+
+    /* ============================================================
+       CELEBRATION EFFECTS BAR (Petals, Fireworks, Hearts, Sparkles)
+       ============================================================ */
+    .effects-panel {
+      width: 100%;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(11, 25, 49, 0.74);
+      border: 1px solid rgba(229, 196, 120, 0.3);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .effects-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .fx-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(229, 196, 120, 0.32);
+      background: linear-gradient(145deg, rgba(28, 55, 102, 0.7), rgba(11, 25, 49, 0.9));
+      color: var(--ivory-100);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fx-btn:hover {
+      border-color: var(--gold-300);
+      box-shadow: 0 6px 18px rgba(207, 165, 78, 0.2);
+    }
+
+    .fx-btn:active {
+      transform: scale(0.95);
+    }
+
+    .fx-btn.full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(229, 196, 120, 0.22), rgba(28, 55, 102, 0.78));
+      border-color: rgba(229, 196, 120, 0.45);
+      color: var(--gold-100);
+    }
+
+    /* ============================================================
+       WEBSITE SECTIONS: CELEBRATION SCHEDULE & WISHES WALL
+       ============================================================ */
+    .website-section {
+      width: 100%;
+      padding: 18px 16px;
+      border-radius: 24px;
+      background: rgba(11, 25, 49, 0.74);
+      border: 1px solid rgba(229, 196, 120, 0.28);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(229, 196, 120, 0.2);
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--gold-100);
+      letter-spacing: 0.03em;
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(229, 196, 120, 0.14);
+      border: 1px solid rgba(229, 196, 120, 0.28);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(229, 196, 120, 0.2);
+    }
+
+    .tl-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      padding-top: 2px;
+    }
+
+    .tl-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ivory-100);
+    }
+
+    .tl-desc {
+      font-size: 0.73rem;
+      color: rgba(250, 246, 235, 0.72);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .dress-bar {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(229, 196, 120, 0.13), rgba(28, 55, 102, 0.35));
+      border: 1px solid rgba(229, 196, 120, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* Blessings Wall */
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .wish-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 196, 120, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ivory-100);
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .wish-chip:hover {
+      border-color: var(--gold-300);
+      background: rgba(229, 196, 120, 0.16);
+    }
+
+    .wish-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wish-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 196, 120, 0.3);
+      background: rgba(5, 12, 26, 0.65);
+      color: var(--ivory-100);
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .wish-input:focus {
+      border-color: var(--gold-300);
+    }
+
+    .wish-send {
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #eccd7e, #c89c3f);
+      color: var(--navy-950);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wishes-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .wish-card {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(250, 246, 235, 0.06);
+      border-left: 2.5px solid var(--gold-400);
+      font-size: 0.77rem;
+      color: rgba(250, 246, 235, 0.92);
+      line-height: 1.38;
+      animation: wishPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes wishPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .site-footer {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      color: rgba(251, 240, 207, 0.72);
+      padding: 6px 0 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(9, 23, 46, 0.96);
+      border: 1px solid var(--gold-300);
+      color: var(--gold-100);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 95;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-face-wrap, .floral-tr, .floral-bl, .curtain-emblem { animation: none !important; }
+      .tilt-shell { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Celebration Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Automatic Opening Curtain & Crest Animation -->
+  <div id="openingCurtain" class="opening-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-centerpiece">
+      <div class="curtain-emblem">
+        <span class="mono">M &amp; S</span>
+        <span class="date">18 · 12 · 26</span>
+      </div>
+      <p class="curtain-names">Mim &amp; Shakib</p>
+    </div>
+  </div>
+
+  <!-- Mobile-First Wedding Website -->
+  <main class="website-shell">
+    <header class="site-masthead reveal-item d1">
+      <span class="masthead-kicker">Wedding Celebration</span>
+    </header>
+
+    <!-- 3D Holographic Tilt Invitation Hero -->
+    <section class="card-stage reveal-item d2" aria-label="Wedding Invitation">
+      <div id="tiltShell" class="tilt-shell">
+        <div class="card-face-wrap">
+          <article class="keepsake-card">
+            <div class="paper-grain" aria-hidden="true"></div>
+            <div class="arch-frame" aria-hidden="true"></div>
+            <div class="foil-sheen" aria-hidden="true"></div>
+
+            <!-- Top-Right Ivory & Navy Rose Cluster -->
+            <svg class="floral-tr" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path d="M44 12 C88 26, 134 64, 162 138" stroke="#9e7728" stroke-width="1.5"/>
+              <path d="M84 28 C118 32, 148 56, 166 96" stroke="#b68a32" stroke-width="1.2"/>
+              <path d="M68 18 C54 12, 46 22, 52 32 C62 32, 68 26, 68 18Z" fill="#13294b"/>
+              <path d="M144 98 C156 106, 162 118, 152 128 C142 120, 140 108, 144 98Z" fill="#1b3560"/>
+              <path d="M126 104 C138 114, 138 130, 130 140 C122 128, 120 116, 126 104Z" fill="#cfa54e" opacity="0.85"/>
+              <g transform="translate(100 32)">
+                <circle cx="0" cy="0" r="22" fill="#efe4c9" stroke="#c8a24f" stroke-width="0.9"/>
+                <path d="M-12 -6 C-6 -16, 10 -16, 14 -4 C18 8, 4 16, -8 12 C-16 8, -16 -2, -12 -6Z" fill="#fbf6ea" stroke="#c8a24f" stroke-width="0.8"/>
+              </g>
+              <g transform="translate(136 68)">
+                <circle cx="0" cy="0" r="20" fill="#102547"/>
+                <path d="M-13 -4 C-8 -15, 9 -15, 13 -3 C16 8, 5 15, -7 12 C-15 9, -16 1, -13 -4Z" fill="#1a3766" stroke="#7d96bf" stroke-width="0.6"/>
+              </g>
+              <circle cx="114" cy="84" r="7.5" fill="#fbf6ea" stroke="#cfa54e" stroke-width="0.8"/>
+            </svg>
+
+            <!-- Bottom-Left Floral Cluster -->
+            <svg class="floral-bl" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path d="M18 38 C24 92, 54 142, 134 162" stroke="#9e7728" stroke-width="1.5"/>
+              <path d="M14 78 C4 68, 8 54, 18 52 C24 62, 22 72, 14 78Z" fill="#13294b"/>
+              <path d="M98 158 C110 152, 122 156, 128 166 C116 170, 104 166, 98 158Z" fill="#cfa54e" opacity="0.85"/>
+              <g transform="translate(38 112)">
+                <circle cx="0" cy="0" r="20" fill="#efe4c9" stroke="#c8a24f" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="4" fill="#e5c478"/>
+              </g>
+              <g transform="translate(68 140)">
+                <circle cx="0" cy="0" r="19" fill="#102547"/>
+                <circle cx="0" cy="0" r="4.5" fill="#0b1a33" stroke="#9fb4d6" stroke-width="0.5"/>
+              </g>
+            </svg>
+
+            <div class="card-inner">
+              <svg class="crest" viewBox="0 0 80 54" fill="none" aria-hidden="true">
+                <path d="M40 6 C44 14, 44 22, 40 30 C36 22, 36 14, 40 6Z" fill="currentColor"/>
+                <path d="M40 28 C30 28, 22 18, 12 22 C18 28, 28 33, 40 32 C52 33, 62 28, 68 22 C58 18, 50 28, 40 28Z" fill="currentColor" opacity="0.9"/>
+                <circle cx="40" cy="43" r="2.6" fill="currentColor"/>
+              </svg>
+
+              <p class="eyebrow">Special Invitation</p>
+
+              <div class="ornament-divider" aria-hidden="true">
+                <span class="line"></span><span class="diamond"></span><span class="line"></span>
+              </div>
+
+              <p class="sub-intro">Together With Our Families,</p>
+
+              <div class="couple-names">
+                <h1 class="couple-name">Kazi Sanjana Adnen Mim</h1>
+                <div class="amp-row" aria-hidden="true">
+                  <span class="rule"></span><span class="amp">&amp;</span><span class="rule right"></span>
+                </div>
+                <h1 class="couple-name">Shahidul Islam Shakib</h1>
+              </div>
+
+              <p class="invite-line">Humbly Invite You To Our Wedding Celebration.</p>
+
+              <div class="wedding-rings-badge">
+                <span>💍</span>
+                <span>Nikaah &amp; Wedding Reception</span>
+                <span>✨</span>
+              </div>
+
+              <div class="event-panel">
+                <div class="event-row">
+                  <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  <span>December 18, Friday at 2:00 PM, 2026</span>
+                </div>
+                <div class="event-row">
+                  <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/>
+                  </svg>
+                  <span><strong>BOF Golf Club</strong></span>
+                </div>
+              </div>
+
+              <div id="countdownStrip" class="countdown-strip" aria-live="polite">
+                <div class="cd-cell"><span id="cdDays" class="cd-num">--</span><span class="cd-label">Days</span></div>
+                <div class="cd-cell"><span id="cdHours" class="cd-num">--</span><span class="cd-label">Hours</span></div>
+                <div class="cd-cell"><span id="cdMins" class="cd-num">--</span><span class="cd-label">Mins</span></div>
+                <div class="cd-cell"><span id="cdSecs" class="cd-num">--</span><span class="cd-label">Secs</span></div>
+              </div>
+
+              <div class="families-grid">
+                <div class="family-col">
+                  <span class="role-pill">Bride</span>
+                  <p class="person-full">Kazi Sanjana Adnen Mim</p>
+                  <p class="parent-line">Father: Kazi Shakhawat Hossain</p>
+                  <p class="parent-line">Mother: Peyara Begum</p>
+                </div>
+
+                <div class="families-divider" aria-hidden="true"></div>
+
+                <div class="family-col">
+                  <span class="role-pill">Groom</span>
+                  <p class="person-full">Shahidul Islam Shakib</p>
+                  <p class="parent-line">Father: Robiul Islam</p>
+                  <p class="parent-line">Mother: Shamima Parvin Sheuly</p>
+                </div>
+              </div>
+
+              <p class="blessing">Blessings Only &ldquo;Your Presence Is Our Present&rdquo;</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebratory Interactive Buttons -->
+    <section class="effects-panel reveal-item d3" aria-label="Celebration Effects">
+      <div class="effects-title">
+        <span>Celebrate With Us</span>
+        <span>Tap Any Effect</span>
+      </div>
+      <div class="effects-grid">
+        <button id="petalsBtn" class="fx-btn" type="button">
+          <span>🌸</span><span>Shower Petals</span>
+        </button>
+        <button id="fireworksBtn" class="fx-btn" type="button">
+          <span>🎆</span><span>Fireworks</span>
+        </button>
+        <button id="heartsBtn" class="fx-btn" type="button">
+          <span>💛</span><span>Floating Hearts</span>
+        </button>
+        <button id="sparklesBtn" class="fx-btn" type="button">
+          <span>✨</span><span>Gold Sparkles</span>
+        </button>
+        <button id="replayOpenBtn" class="fx-btn full" type="button">
+          <span>🎀</span><span>Replay Opening Entrance</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Celebration Schedule Website Section -->
+    <section class="website-section reveal-item d4" aria-label="Celebration Schedule">
+      <div class="section-head">
+        <h2>Afternoon Itinerary</h2>
+        <span class="section-tag">Dec 18, 2026</span>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="tl-time">2:00 PM</span>
+          <div>
+            <div class="tl-title">Royal Guest Welcome</div>
+            <div class="tl-desc">Warm floral welcome &amp; refreshments at BOF Golf Club.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="tl-time">2:45 PM</span>
+          <div>
+            <div class="tl-title">Grand Couple Entrance</div>
+            <div class="tl-desc">Welcoming Kazi Sanjana Adnen Mim &amp; Shahidul Islam Shakib.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="tl-time">3:15 PM</span>
+          <div>
+            <div class="tl-title">Wedding Feast &amp; Luncheon</div>
+            <div class="tl-desc">Traditional celebration banquet shared with family and friends.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="tl-time">4:30 PM</span>
+          <div>
+            <div class="tl-title">Garden Portraits &amp; Duas</div>
+            <div class="tl-desc">Scenic photographs on the greens &amp; heartfelt blessings.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dress-bar">
+        <div>
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#e5c478;">Celebration Palette</div>
+          <div style="font-size:0.78rem;color:#faf6eb;margin-top:2px;">Festive Formal • Ivory, Deep Navy &amp; Gold</div>
+        </div>
+        <div class="swatch-row" aria-hidden="true">
+          <span class="swatch" style="background:#faf6eb;"></span>
+          <span class="swatch" style="background:#0f2142;"></span>
+          <span class="swatch" style="background:#cfa54e;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Send Your Blessings Wall -->
+    <section class="website-section reveal-item d5" aria-label="Wedding Blessings">
+      <div class="section-head">
+        <h2>Send Your Blessings</h2>
+        <span id="blessingCount" class="section-tag">184 Blessings</span>
+      </div>
+
+      <div class="preset-chips">
+        <button class="wish-chip" type="button" data-wish="Barakallahu Lakuma! Wishing Mim &amp; Shakib endless joy.">🤲 Barakallahu Lakuma</button>
+        <button class="wish-chip" type="button" data-wish="Mubarak to both families! Wishing a lifetime of happiness.">💐 Mubarak!</button>
+        <button class="wish-chip" type="button" data-wish="Excited to celebrate with you at BOF Golf Club on Dec 18!">🥂 See you Dec 18!</button>
+      </div>
+
+      <form id="wishForm" class="wish-form">
+        <input id="wishInput" class="wish-input" type="text" maxlength="120" placeholder="Write a warm wish for Mim &amp; Shakib..." />
+        <button class="wish-send" type="submit">Bless ✨</button>
+      </form>
+
+      <div id="wishesFeed" class="wishes-feed">
+        <div class="wish-card">✨ &ldquo;May Allah bless your union with endless warmth, laughter, and barakah.&rdquo;</div>
+        <div class="wish-card">🌸 &ldquo;Heartfelt congratulations to Kazi Sanjana Adnen Mim &amp; Shahidul Islam Shakib!&rdquo;</div>
+      </div>
+    </section>
+
+    <footer class="site-footer reveal-item d5">
+      Kazi Sanjana Adnen Mim &amp; Shahidul Islam Shakib • December 18, 2026 • BOF Golf Club
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. Toast Notification
+      // ============================================================
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // ============================================================
+      // 2. Fullscreen Celebration FX Canvas (Petals, Fireworks, Hearts, Sparkles)
+      // ============================================================
+      const fxCanvas = document.getElementById('fxCanvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let W = 0, H = 0;
+      const motes = [];
+      const particles = [];
+
+      function resizeFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        fxCanvas.width = W * dpr;
+        fxCanvas.height = H * dpr;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeFx();
+      window.addEventListener('resize', resizeFx);
+
+      for (let i = 0; i < 32; i++) {
+        motes.push({
+          x: Math.random() * (window.innerWidth || 400),
+          y: Math.random() * (window.innerHeight || 800),
+          r: 0.8 + Math.random() * 2,
+          vy: -0.16 - Math.random() * 0.34,
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: 0.25 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      const PETAL_COLORS = ['#f7e2a8', '#cfa54e', '#fbf6ea', '#1c3766', '#f2d6d6'];
+      const FIREWORK_COLORS = ['#fff4d2', '#e5c478', '#cfa54e', '#9bc2ff', '#ffffff'];
+
+      function spawnPetals(count = 75) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            kind: 'petal',
+            x: Math.random() * W,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: 1.6 + Math.random() * 3.2,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.12,
+            sway: Math.random() * Math.PI * 2,
+            color: PETAL_COLORS[i % PETAL_COLORS.length],
+            life: 1,
+            decay: 0.004 + Math.random() * 0.003
+          });
+        }
+      }
+
+      function spawnFireworks(bursts = 3) {
+        for (let b = 0; b < bursts; b++) {
+          setTimeout(() => {
+            const cx = W * (0.2 + Math.random() * 0.6);
+            const cy = H * (0.16 + Math.random() * 0.32);
+            const color = FIREWORK_COLORS[b % FIREWORK_COLORS.length];
+            for (let i = 0; i < 42; i++) {
+              const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.15;
+              const speed = 2.5 + Math.random() * 5.2;
+              particles.push({
+                kind: 'spark',
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                size: 2.2 + Math.random() * 2.5,
+                color,
+                life: 1,
+                decay: 0.015 + Math.random() * 0.01
+              });
+            }
+          }, b * 240);
+        }
+      }
+
+      function spawnHearts(count = 28) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            kind: 'heart',
+            x: W * (0.15 + Math.random() * 0.7),
+            y: H * (0.65 + Math.random() * 0.25),
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: -2.2 - Math.random() * 2.8,
+            size: 10 + Math.random() * 10,
+            sway: Math.random() * Math.PI * 2,
+            color: i % 3 === 0 ? '#fbf0cf' : (i % 2 === 0 ? '#e5c478' : '#f4b6c2'),
+            life: 1,
+            decay: 0.008 + Math.random() * 0.004
+          });
+        }
+      }
+
+      function spawnSparkles(count = 65) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * 6.5;
+          particles.push({
+            kind: 'star',
+            x: W * (0.2 + Math.random() * 0.6),
+            y: H * (0.25 + Math.random() * 0.35),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.4,
+            size: 3 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI,
+            vrot: 0.08,
+            color: i % 2 === 0 ? '#fff6d4' : '#cfa54e',
+            life: 1,
+            decay: 0.012 + Math.random() * 0.008
+          });
+        }
+      }
+
+      function drawHeart(ctx, x, y, s) {
+        ctx.beginPath();
+        const topCurveHeight = s * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - s / 2, y, x - s / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - s / 2, y + (s + topCurveHeight) / 2, x, y + (s + topCurveHeight) / 1.15, x, y + s);
+        ctx.bezierCurveTo(x, y + (s + topCurveHeight) / 1.15, x + s / 2, y + (s + topCurveHeight) / 2, x + s / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + s / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function renderFx() {
+        fxCtx.clearRect(0, 0, W, H);
+
+        for (const m of motes) {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(m.phase) * 0.14;
+          m.phase += 0.025;
+          if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+          if (m.x < -10) m.x = W + 10;
+          if (m.x > W + 10) m.x = -10;
+          const twinkle = m.alpha * (0.65 + 0.35 * Math.sin(m.phase * 1.5));
+          fxCtx.beginPath();
+          fxCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          fxCtx.fillStyle = `rgba(247, 226, 168, ${twinkle.toFixed(2)})`;
+          fxCtx.fill();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+
+          if (p.kind === 'petal') {
+            p.sway += 0.05;
+            p.x += Math.sin(p.sway) * 0.7;
+            p.rot += p.vrot;
+          } else if (p.kind === 'spark') {
+            p.vy += 0.08;
+            p.vx *= 0.97;
+            p.vy *= 0.97;
+          } else if (p.kind === 'heart') {
+            p.sway += 0.07;
+            p.x += Math.sin(p.sway) * 0.65;
+          } else if (p.kind === 'star') {
+            p.vy += 0.09;
+            p.rot += p.vrot;
+          }
+
+          if (p.life <= 0 || p.y > H + 40 || p.y < -200) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+
+          if (p.kind === 'petal') {
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.beginPath();
+            fxCtx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else if (p.kind === 'spark') {
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else if (p.kind === 'heart') {
+            drawHeart(fxCtx, p.x, p.y, p.size);
+          } else if (p.kind === 'star') {
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          }
+          fxCtx.restore();
+        }
+
+        requestAnimationFrame(renderFx);
+      }
+      requestAnimationFrame(renderFx);
+
+      // ============================================================
+      // 3. Automatic Opening Curtain Animation
+      // ============================================================
+      const curtain = document.getElementById('openingCurtain');
+      let openingTimer = null;
+
+      function playOpeningSequence() {
+        clearTimeout(openingTimer);
+        document.body.classList.remove('site-revealed');
+        curtain.classList.remove('is-done', 'is-opening');
+
+        openingTimer = setTimeout(() => {
+          curtain.classList.add('is-opening');
+          document.body.classList.add('site-revealed');
+          spawnPetals(70);
+          spawnSparkles(55);
+          setTimeout(() => {
+            curtain.classList.add('is-done');
+          }, 1150);
+        }, 700);
+      }
+
+      window.addEventListener('DOMContentLoaded', playOpeningSequence);
+
+      // Celebration Effect Buttons
+      document.getElementById('petalsBtn').addEventListener('click', () => spawnPetals(85));
+      document.getElementById('fireworksBtn').addEventListener('click', () => spawnFireworks(4));
+      document.getElementById('heartsBtn').addEventListener('click', () => spawnHearts(32));
+      document.getElementById('sparklesBtn').addEventListener('click', () => spawnSparkles(75));
+      document.getElementById('replayOpenBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        playOpeningSequence();
+      });
+
+      // ============================================================
+      // 4. 3D Holographic Tilt (Cursor + Touch)
+      // ============================================================
+      const tiltShell = document.getElementById('tiltShell');
+      const tilt = { tx: 0, ty: 0, cx: 0, cy: 0, px: 50, py: 50, tpx: 50, tpy: 50, g: 0, tg: 0, raf: null };
+      const MAX_TILT = 11;
+
+      function animateTilt() {
+        const k = 0.14;
+        tilt.cx += (tilt.tx - tilt.cx) * k;
+        tilt.cy += (tilt.ty - tilt.cy) * k;
+        tilt.px += (tilt.tpx - tilt.px) * k;
+        tilt.py += (tilt.tpy - tilt.py) * k;
+        tilt.g += (tilt.tg - tilt.g) * k;
+
+        const angle = 125 + tilt.cy * 3.6 - tilt.cx * 2.5;
+        document.documentElement.style.setProperty('--rx', `${tilt.cx.toFixed(2)}deg`);
+        document.documentElement.style.setProperty('--ry', `${tilt.cy.toFixed(2)}deg`);
+        document.documentElement.style.setProperty('--px', `${tilt.px.toFixed(1)}%`);
+        document.documentElement.style.setProperty('--py', `${tilt.py.toFixed(1)}%`);
+        document.documentElement.style.setProperty('--foil-angle', `${angle.toFixed(1)}deg`);
+        document.documentElement.style.setProperty('--glare-opacity', tilt.g.toFixed(3));
+        document.documentElement.style.setProperty('--shadow-x', `${(-tilt.cy * 1.4).toFixed(1)}px`);
+        document.documentElement.style.setProperty('--shadow-y', `${(22 + tilt.cx * 1.2).toFixed(1)}px`);
+
+        if (Math.abs(tilt.tx - tilt.cx) > 0.02 || Math.abs(tilt.ty - tilt.cy) > 0.02 || Math.abs(tilt.tg - tilt.g) > 0.01) {
+          tilt.raf = requestAnimationFrame(animateTilt);
+        } else {
+          tilt.raf = null;
+        }
+      }
+
+      function handlePoint(x, y) {
+        const r = tiltShell.getBoundingClientRect();
+        if (!r.width) return;
+        const nx = Math.max(0, Math.min(1, (x - r.left) / r.width));
+        const ny = Math.max(0, Math.min(1, (y - r.top) / r.height));
+        tilt.ty = (nx - 0.5) * (MAX_TILT * 2);
+        tilt.tx = (0.5 - ny) * (MAX_TILT * 2);
+        tilt.tpx = nx * 100;
+        tilt.tpy = ny * 100;
+        tilt.tg = 1;
+        if (!tilt.raf) tilt.raf = requestAnimationFrame(animateTilt);
+      }
+
+      function resetPoint() {
+        tilt.tx = 0; tilt.ty = 0; tilt.tpx = 50; tilt.tpy = 50; tilt.tg = 0;
+        if (!tilt.raf) tilt.raf = requestAnimationFrame(animateTilt);
+      }
+
+      tiltShell.addEventListener('pointermove', (e) => handlePoint(e.clientX, e.clientY));
+      tiltShell.addEventListener('pointerdown', (e) => handlePoint(e.clientX, e.clientY));
+      tiltShell.addEventListener('pointerleave', resetPoint);
+      tiltShell.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) handlePoint(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      tiltShell.addEventListener('touchend', resetPoint, { passive: true });
+
+      // ============================================================
+      // 5. Live Countdown to December 18, 2026 at 2:00 PM (+06:00)
+      // ============================================================
+      const EVENT_TS = new Date('2026-12-18T14:00:00+06:00').getTime();
+      const pad2 = (n) => String(n).padStart(2, '0');
+      function updateCountdown() {
+        const diff = EVENT_TS - Date.now();
+        if (diff <= 0) {
+          document.getElementById('countdownStrip').innerHTML =
+            '<div style="grid-column:1/-1;font-size:0.76rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#fbf0cf;padding:4px 0;">Celebration In Progress • BOF Golf Club</div>';
+          return;
+        }
+        const s = Math.floor(diff / 1000);
+        document.getElementById('cdDays').textContent = pad2(Math.floor(s / 86400));
+        document.getElementById('cdHours').textContent = pad2(Math.floor((s % 86400) / 3600));
+        document.getElementById('cdMins').textContent = pad2(Math.floor((s % 3600) / 60));
+        document.getElementById('cdSecs').textContent = pad2(s % 60);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ============================================================
+      // 6. Interactive Blessings Wall
+      // ============================================================
+      let blessingTotal = 184;
+      const blessingCountEl = document.getElementById('blessingCount');
+      const wishesFeed = document.getElementById('wishesFeed');
+      const wishForm = document.getElementById('wishForm');
+      const wishInput = document.getElementById('wishInput');
+
+      function addBlessing(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        blessingTotal += 1;
+        blessingCountEl.textContent = `${blessingTotal} Blessings`;
+
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        card.textContent = `💛 “${clean}”`;
+        wishesFeed.prepend(card);
+
+        spawnHearts(22);
+        spawnSparkles(40);
+        showToast('Blessing sent to Mim & Shakib!');
+      }
+
+      document.querySelectorAll('.wish-chip').forEach((btn) => {
+        btn.addEventListener('click', () => addBlessing(btn.dataset.wish || btn.textContent));
+      });
+
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addBlessing(wishInput.value);
+        wishInput.value = '';
+      });
+    })();
+  </script>
+</body>
+</html>
